@@ -2,6 +2,8 @@
 
 A simple, free, open-source admin for a shoe store, built with React, TypeScript and Tailwind CSS. It is frontend only: it runs on sample data and nothing is sent.
 
+**[Try the live demo](https://admin-dashboard-ui.demo-intoroot.workers.dev)**
+
 ![The shoes screen in the dark theme](screenshots/shoes-dark.png)
 
 ## Features
