@@ -23,8 +23,9 @@ export function when(date: Date) {
 /** Sample data uses this, so the dates always look recent. */
 export const daysFromNow = (days: number) => new Date(Date.now() + days * 86_400_000)
 
-/** "Nadia Benali" gives NB, a single word like "Intoroot" gives IN. */
+/** "Alex Smith" gives AS, "Customer 12" gives C12 and a single word like "Intoroot" gives IN. */
 export function initials(name: string) {
-  const words = name.split(' ').filter(Boolean)
-  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase()
+  const [first, second] = name.split(' ').filter(Boolean)
+  if (!second) return name.slice(0, 2).toUpperCase()
+  return (first[0] + (/^\d+$/.test(second) ? second : second[0])).toUpperCase()
 }

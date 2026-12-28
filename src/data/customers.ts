@@ -19,26 +19,26 @@ export const customerStatus: Record<CustomerStatus, Status> = {
   blocked: { label: 'Blocked', mark: 'stopped', tone: 'danger' },
 }
 
-const customer = (id: string, name: string, joined: number, address: string[], blocked = false): Customer => ({
-  id,
-  name,
-  email: `${name.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').replace(/ /g, '.')}@example.com`,
-  address,
+const customer = (number: number, joined: number, city: string, country: string, blocked = false): Customer => ({
+  id: `c${number}`,
+  name: `Customer ${number}`,
+  email: `customer${number}@example.com`,
+  address: [`${number} Main Street`, city, country],
   joined: daysFromNow(-joined),
   blocked,
 })
 
 export const customers: Customer[] = [
-  customer('nadia', 'Nadia Benali', 210, ['14 Rue Jean Jaurès', '20250 Casablanca', 'Morocco']),
-  customer('tomas', 'Tomás Rey', 0.3, ['Calle Mayor 41', '28013 Madrid', 'Spain']),
-  customer('ingrid', 'Ingrid Solheim', 164, ['Strandgaten 88', '5004 Bergen', 'Norway']),
-  customer('owen', 'Owen Hartley', 1.5, ['7 Quay Street', 'Bristol BS1 4DJ', 'United Kingdom']),
-  customer('mei', 'Mei Tanaka', 98, ['3-12 Motomachi', 'Yokohama 231-0861', 'Japan']),
-  customer('lucas', 'Lucas Moreau', 121, ['22 Rue des Carmes', '44000 Nantes', 'France']),
-  customer('priya', 'Priya Raman', 3.2, ['310 Harbor Avenue', 'Seattle, WA 98126', 'United States']),
-  customer('samir', 'Samir Haddad', 77, ['9 Avenue Habib Bourguiba', '1000 Tunis', 'Tunisia']),
-  customer('greta', 'Greta Lindholm', 4.5, ['Skeppsbron 16', '111 30 Stockholm', 'Sweden']),
-  customer('daniel', 'Daniel Osei', 52, ['5 Marine Drive', 'Accra', 'Ghana']),
-  customer('joel', 'Joel Whitaker', 13, ['64 Wharf Road', 'Portland, ME 04101', 'United States'], true),
-  customer('sofia', 'Sofia Almeida', 12.9, ['Rua da Alfândega 30', '4050-029 Porto', 'Portugal']),
+  customer(1, 210, '20250 Casablanca', 'Morocco'),
+  customer(2, 0.3, '28013 Madrid', 'Spain'),
+  customer(3, 164, '5004 Bergen', 'Norway'),
+  customer(4, 1.5, 'Bristol BS1 4DJ', 'United Kingdom'),
+  customer(5, 98, 'Yokohama 231-0861', 'Japan'),
+  customer(6, 121, '44000 Nantes', 'France'),
+  customer(7, 3.2, 'Seattle, WA 98126', 'United States'),
+  customer(8, 77, '1000 Tunis', 'Tunisia'),
+  customer(9, 4.5, '111 30 Stockholm', 'Sweden'),
+  customer(10, 52, 'Accra', 'Ghana'),
+  customer(11, 13, 'Portland, ME 04101', 'United States', true),
+  customer(12, 12.9, '4050-029 Porto', 'Portugal'),
 ]

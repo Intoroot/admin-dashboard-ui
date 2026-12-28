@@ -116,7 +116,7 @@ function CustomerDetail({ row, onBlock, onRemove, onClose, tools }: { row: Row; 
           <a href={`mailto:${row.email}`} className="mt-1 inline-block break-all text-accent-text underline-offset-4 hover:underline">{row.email}</a>
         </div>
       </div>
-      {row.blocked && <p className="mt-5 text-ink-soft">{row.name.split(' ')[0]} can’t place new orders.</p>}
+      {row.blocked && <p className="mt-5 text-ink-soft">This customer can’t place new orders.</p>}
 
       <dl className="mt-8 grid grid-cols-2 border-y border-line py-4">
         <div>
